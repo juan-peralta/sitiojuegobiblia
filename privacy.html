@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Políticas de Privacidad — JPDevGame</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary:    #0d0d1a;
+            --bg-secondary:  #12121f;
+            --bg-card:       #16162a;
+            --accent-purple: #6c63ff;
+            --accent-cyan:   #00d4ff;
+            --accent-pink:   #ff6b9d;
+            --text-primary:  #ffffff;
+            --text-secondary:#8888aa;
+            --border:        rgba(108, 99, 255, 0.18);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(13, 13, 26, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-back:hover { color: var(--text-primary); }
+
+        /* ── PAGE HERO ── */
+        .page-hero {
+            text-align: center;
+            padding: 5rem 2rem 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--accent-purple);
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.07;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.25);
+            color: #a89cff;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            margin-bottom: 1.4rem;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 0.8rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(130deg, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-hero p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ── CONTENT ── */
+        .content-wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        /* Índice rápido */
+        .toc {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .toc h3 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .toc ol {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.45rem 1.5rem;
+            padding-left: 1.2rem;
+        }
+
+        .toc ol li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.86rem;
+            transition: color 0.2s;
+        }
+
+        .toc ol li a:hover { color: var(--accent-purple); }
+
+        /* Secciones */
+        .policy-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 1.2rem;
+            transition: border-color 0.2s;
+        }
+
+        .policy-section:hover { border-color: rgba(108, 99, 255, 0.38); }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .section-num {
+            min-width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .policy-section h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .policy-section p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .policy-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding-left: 0.2rem;
+        }
+
+        .policy-section ul li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+        }
+
+        .policy-section ul li::before {
+            content: '';
+            min-width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-purple);
+            margin-top: 0.58em;
+        }
+
+        /* Bloque de contacto */
+        .contact-block {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: rgba(108, 99, 255, 0.08);
+            border: 1px solid rgba(108, 99, 255, 0.22);
+            border-radius: 10px;
+            padding: 0.7rem 1.2rem;
+            margin-top: 0.9rem;
+            font-size: 0.88rem;
+            color: #a89cff;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .contact-block:hover {
+            background: rgba(108, 99, 255, 0.16);
+            border-color: rgba(108, 99, 255, 0.44);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 2rem 2.5rem;
+        }
+
+        .footer-bottom {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p { color: var(--text-secondary); font-size: 0.83rem; }
+
+        .footer-bottom-links { display: flex; gap: 1.5rem; }
+
+        .footer-bottom-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.83rem;
+            transition: color 0.2s;
+        }
+
+        .footer-bottom-links a:hover { color: var(--accent-purple); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .toc ol { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .policy-section { padding: 1.5rem 1.3rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <nav>
+        <a href="index.html" class="nav-logo">JPDevGame</a>
+        <a href="index.html" class="nav-back">
+            <i class="fas fa-arrow-left"></i> Volver al inicio
+        </a>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <div class="page-hero">
+        <span class="page-badge"><i class="fas fa-shield-halved"></i> Legal</span>
+        <h1>Política de <span class="gradient-text">Privacidad</span></h1>
+        <p>Última actualización: Marzo 2026 · Aplicable a Biblia Quiz y servicios de JPDevGame.</p>
+    </div>
+
+    <!-- ── CONTENIDO ── -->
+    <div class="content-wrap">
+
+        <!-- Índice -->
+        <div class="toc">
+            <h3><i class="fas fa-list"></i> &nbsp;Contenido</h3>
+            <ol>
+                <li><a href="#s1">Información que recopilamos</a></li>
+                <li><a href="#s2">Métodos de autenticación</a></li>
+                <li><a href="#s3">Uso de la información</a></li>
+                <li><a href="#s4">Servicios de terceros</a></li>
+                <li><a href="#s5">Uso del dispositivo y permisos</a></li>
+                <li><a href="#s6">Prácticas prohibidas</a></li>
+                <li><a href="#s7">Compartición de datos</a></li>
+                <li><a href="#s8">Seguridad de los datos</a></li>
+                <li><a href="#s9">Retención de datos</a></li>
+                <li><a href="#s10">Derechos del usuario</a></li>
+                <li><a href="#s11">Cambios en esta política</a></li>
+            </ol>
+        </div>
+
+        <!-- Secciones -->
+        <div class="policy-section" id="s1">
+            <div class="section-header">
+                <span class="section-num">01</span>
+                <h2>Información que recopilamos</h2>
+            </div>
+            <p>La aplicación recopila únicamente la siguiente información:</p>
+            <ul>
+                <li>Dirección de correo electrónico</li>
+                <li>Información básica del perfil (en caso de inicio de sesión con Google)</li>
+            </ul>
+        </div>
+
+        <div class="policy-section" id="s2">
+            <div class="section-header">
+                <span class="section-num">02</span>
+                <h2>Métodos de autenticación</h2>
+            </div>
+            <p>La aplicación permite el inicio de sesión mediante:</p>
+            <ul>
+                <li>Correo electrónico y contraseña</li>
+                <li>Inicio de sesión con Google (Google Sign-In)</li>
+            </ul>
+            <p style="margin-top:0.75rem">Estos servicios son proporcionados por terceros.</p>
+        </div>
+
+        <div class="policy-section" id="s3">
+            <div class="section-header">
+                <span class="section-num">03</span>
+                <h2>Uso de la información</h2>
+            </div>
+            <p>La información recopilada se utiliza exclusivamente para:</p>
+            <ul>
+                <li>Autenticar al usuario dentro de la aplicación</li>
+                <li>Permitir el acceso a las funcionalidades de Biblia Quiz</li>
+            </ul>
+            <p style="margin-top:0.75rem">No utilizamos los datos para fines comerciales ni publicidad.</p>
+        </div>
+
+        <div class="policy-section" id="s4">
+            <div class="section-header">
+                <span class="section-num">04</span>
+                <h2>Servicios de terceros</h2>
+            </div>
+            <p>La aplicación utiliza:</p>
+            <ul>
+                <li>Firebase Authentication (Google LLC)</li>
+                <li>Google Sign-In (Google LLC)</li>
+            </ul>
+            <p style="margin-top:0.75rem">Estos servicios pueden recopilar y procesar datos conforme a sus propias políticas de privacidad.</p>
+        </div>
+
+        <div class="policy-section" id="s5">
+            <div class="section-header">
+                <span class="section-num">05</span>
+                <h2>Uso del dispositivo y permisos</h2>
+            </div>
+            <p>Biblia Quiz:</p>
+            <ul>
+                <li>No accede a funciones sensibles del dispositivo (cámara, ubicación, archivos, etc.)</li>
+                <li>No solicita permisos innecesarios</li>
+                <li>Solo utiliza conexión a internet para su funcionamiento</li>
+            </ul>
+        </div>
+
+        <div class="policy-section" id="s6">
+            <div class="section-header">
+                <span class="section-num">06</span>
+                <h2>Prácticas prohibidas</h2>
+            </div>
+            <p>Esta aplicación <strong style="color:var(--text-primary)">NO</strong>:</p>
+            <ul>
+                <li>Recopila datos sin el consentimiento del usuario</li>
+                <li>Realiza seguimiento oculto (tracking)</li>
+                <li>Accede a información personal fuera del proceso de autenticación</li>
+                <li>Interfiere con el funcionamiento del dispositivo</li>
+                <li>Ejecuta acciones malintencionadas</li>
+            </ul>
+        </div>
+
+        <div class="policy-section" id="s7">
+            <div class="section-header">
+                <span class="section-num">07</span>
+                <h2>Compartición de datos</h2>
+            </div>
+            <p>No vendemos, compartimos ni distribuimos datos personales a terceros. La única excepción corresponde a los servicios de autenticación utilizados (Firebase y Google).</p>
+        </div>
+
+        <div class="policy-section" id="s8">
+            <div class="section-header">
+                <span class="section-num">08</span>
+                <h2>Seguridad de los datos</h2>
+            </div>
+            <p>Se aplican medidas razonables para proteger la información del usuario contra accesos no autorizados.</p>
+        </div>
+
+        <div class="policy-section" id="s9">
+            <div class="section-header">
+                <span class="section-num">09</span>
+                <h2>Retención de datos</h2>
+            </div>
+            <p>Los datos se conservan mientras el usuario mantenga su cuenta activa en la aplicación.</p>
+        </div>
+
+        <div class="policy-section" id="s10">
+            <div class="section-header">
+                <span class="section-num">10</span>
+                <h2>Derechos del usuario</h2>
+            </div>
+            <p>Actualmente, la aplicación no cuenta con una opción automática para eliminar la cuenta. Sin embargo, los usuarios pueden solicitar la eliminación de sus datos contactándonos vía correo electrónico.</p>
+            <a href="mailto:jpabloperaltacasanova@gmail.com" class="contact-block">
+                <i class="fas fa-envelope"></i>
+                jpabloperaltacasanova@gmail.com
+            </a>
+        </div>
+
+        <div class="policy-section" id="s11">
+            <div class="section-header">
+                <span class="section-num">11</span>
+                <h2>Cambios en esta política</h2>
+            </div>
+            <p>Nos reservamos el derecho de modificar esta política en cualquier momento. Los cambios relevantes serán comunicados dentro de la aplicación.</p>
+        </div>
+
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2026 JPDevGame. Todos los derechos reservados.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy.html">Privacidad</a>
+                <a href="#">Términos</a>
+                <a href="#">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
